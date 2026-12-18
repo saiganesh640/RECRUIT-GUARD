@@ -1,0 +1,63 @@
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-[#F5F6F4] px-4 pb-8 pt-16 sm:px-6 md:ml-[260px] md:px-8 md:py-8">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-8">
+      <a routerLink="/analyze" class="mb-4 inline-block text-sm font-medium text-[#738488] hover:text-[#243A4B]">Back to Analyze Job</a>
+      <h1 class="text-2xl font-semibold text-[#243A4B] sm:text-3xl">Analysis Report</h1>
+      <p class="mt-2 text-sm text-slate-500">Review the job-posting screening results.</p>
+    </div>
+
+    <!-- Overall Risk Assessment -->
+    <section class="mb-6 rounded-lg border p-5 sm:p-7 transition-colors duration-200" [ngClass]="riskPanelClass">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-sm font-medium opacity-80">Overall Risk Assessment</p>
+          <h2 class="mt-2 text-2xl font-semibold">{{ riskLabel }}</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-6 opacity-80">{{ riskDescription }}</p>
+        </div>
+        <span class="inline-flex w-fit items-center rounded-full border px-4 py-2 text-sm font-semibold" [ngClass]="riskBadgeClass">
+          {{ riskLabel }}
+        </span>
+      </div>
+
+      <p *ngIf="analysisResponse?.disclaimer" class="mt-5 border-t border-current/10 pt-4 text-sm leading-6 opacity-75">
+        {{ analysisResponse.disclaimer }}
+      </p>
+    </section>
+
+    <!-- Salary Verification -->
+    <section class="mb-6 rounded-lg border border-[#D8DEDF] bg-white p-5 sm:p-6">
+      <p class="text-sm font-medium text-slate-500">Salary Verification</p>
+      <h3 class="mt-3 text-lg font-semibold text-[#243A4B]">
+        {{ analysisResponse?.salary_analysis?.warning ? 'Salary Warning' : 'No Salary Warning' }}
+      </h3>
+      <p class="mt-2 text-sm leading-6 text-slate-500">
+        {{ analysisResponse?.salary_analysis?.message || 'Salary check details were not returned.' }}
+      </p>
+
+      <div *ngIf="analysisResponse?.salary_analysis?.benchmark as benchmark" class="mt-3 space-y-1 text-xs text-slate-500">
+        <p *ngIf="benchmark.salary_p10 !== undefined">Benchmark lower range: ₹{{ benchmark.salary_p10 | number }}</p>
+        <p *ngIf="benchmark.salary_median !== undefined">Benchmark median: ₹{{ benchmark.salary_median | number }}</p>
+        <p *ngIf="benchmark.salary_p90 !== undefined">Benchmark upper range: ₹{{ benchmark.salary_p90 | number }}</p>
+      </div>
+    </section>
+
+    <!-- Submitted Job Details -->
+    <section class="rounded-lg border border-[#D8DEDF] bg-white p-5 sm:p-7" *ngIf="details.length">
+      <h2 class="text-lg font-semibold text-[#243A4B]">Submitted Job Details</h2>
+      <p class="mt-1 text-sm text-slate-500">The experience requirement is recorded as job information only.</p>
+      <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div *ngFor="let item of details">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">{{ item.label }}</p>
+          <p class="mt-2 whitespace-pre-line break-words text-sm leading-6 text-slate-700">{{ item.value }}</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
+      <a routerLink="/dashboard" class="rounded-md border border-[#738488] px-5 py-3 text-center text-sm font-medium text-[#243A4B] hover:bg-white">Back to Dashboard</a>
+      <a routerLink="/analyze" class="rounded-md bg-[#243A4B] px-5 py-3 text-center text-sm font-medium text-white hover:bg-[#344C5A]">Analyze Another Job</a>
+    </div>
+  </div>
+</div>

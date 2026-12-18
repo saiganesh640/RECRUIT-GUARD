@@ -1,0 +1,188 @@
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-[#F5F6F4] px-4 py-6 pt-16 sm:px-6 md:ml-[260px] md:px-8 md:py-8">
+  <div class="mx-auto max-w-5xl">
+    <div class="mb-8">
+      <p class="mb-2 text-sm font-medium tracking-wide text-[#738488]">JOB ANALYSIS</p>
+      <h1 class="text-2xl font-semibold text-[#243A4B] sm:text-3xl">Analyze a Job Posting</h1>
+      <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
+        Enter the information available in the job advertisement. The system checks the job text,
+        advertised salary, and recruitment-fee request separately.
+      </p>
+    </div>
+
+    <form [formGroup]="analyzeJobForm" (ngSubmit)="onSubmit()" class="space-y-6">
+      <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <div class="mb-6 border-b border-slate-100 pb-5">
+          <h2 class="text-lg font-semibold text-[#243A4B]">Job Information</h2>
+          <p class="mt-1 text-sm text-slate-500">Basic information from the original job posting.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Job Title *</label>
+            <input formControlName="title" type="text" placeholder="e.g. Software Engineer"
+              class="w-full rounded-md border border-slate-300 px-4 py-3 text-sm outline-none focus:border-[#738488]">
+            <p *ngIf="analyzeJobForm.get('title')?.touched && analyzeJobForm.get('title')?.invalid" class="mt-1 text-xs text-red-600">Job title is required.</p>
+          </div>
+
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Job Location</label>
+            <input formControlName="location" type="text" placeholder="e.g. Hyderabad, India"
+              class="w-full rounded-md border border-slate-300 px-4 py-3 text-sm outline-none focus:border-[#738488]">
+          </div>
+
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Department</label>
+            <input formControlName="department" type="text" placeholder="e.g. Engineering"
+              class="w-full rounded-md border border-slate-300 px-4 py-3 text-sm outline-none focus:border-[#738488]">
+          </div>
+
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Employment Type</label>
+            <select formControlName="employment_type" class="w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-sm">
+              <option value="">Not provided</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Contract">Contract</option>
+              <option value="Internship">Internship</option>
+              <option value="Temporary">Temporary</option>
+              <option value="Remote">Remote</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Salary Range (as advertised)</label>
+            <input formControlName="salary_range" type="text" placeholder="e.g. ₹4,00,000 - ₹6,00,000 per year"
+              class="w-full rounded-md border border-slate-300 px-4 py-3 text-sm outline-none focus:border-[#738488]">
+          </div>
+
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Salary Amount (INR per month)</label>
+            <input formControlName="salary" type="number" min="0" placeholder="e.g. 50000"
+              class="w-full rounded-md border border-slate-300 px-4 py-3 text-sm outline-none focus:border-[#738488]">
+            <p class="mt-1 text-xs text-slate-500">Enter one monthly amount for salary verification. Leave blank if not disclosed.</p>
+          </div>
+
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Years of Experience Required</label>
+            <input formControlName="experience_years" type="number" min="0" step="0.5" placeholder="e.g. 2"
+              class="w-full rounded-md border border-slate-300 px-4 py-3 text-sm outline-none focus:border-[#738488]">
+            <p class="mt-1 text-xs text-slate-500">For formality and job-record display only. It does not affect the salary check or EMSCAD prediction.</p>
+          </div>
+
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Required Education</label>
+            <input formControlName="required_education" type="text" placeholder="e.g. Bachelor's degree"
+              class="w-full rounded-md border border-slate-300 px-4 py-3 text-sm outline-none focus:border-[#738488]">
+          </div>
+
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Industry</label>
+            <input formControlName="industry" type="text" placeholder="e.g. Information Technology"
+              class="w-full rounded-md border border-slate-300 px-4 py-3 text-sm outline-none focus:border-[#738488]">
+          </div>
+
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Function</label>
+            <input formControlName="function" type="text" placeholder="e.g. Engineering"
+              class="w-full rounded-md border border-slate-300 px-4 py-3 text-sm outline-none focus:border-[#738488]">
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <div class="mb-6 border-b border-slate-100 pb-5">
+          <h2 class="text-lg font-semibold text-[#243A4B]">Job Posting Content</h2>
+          <p class="mt-1 text-sm text-slate-500">The EMSCAD model uses these five text fields only.</p>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Company Profile</label>
+            <textarea formControlName="company_profile" rows="3" placeholder="Describe the company, if available..."
+              class="w-full resize-y rounded-md border border-slate-300 px-4 py-3 text-sm leading-6 outline-none focus:border-[#738488]"></textarea>
+          </div>
+
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Job Description *</label>
+            <textarea formControlName="description" rows="6" placeholder="Paste the complete job description..."
+              class="w-full resize-y rounded-md border border-slate-300 px-4 py-3 text-sm leading-6 outline-none focus:border-[#738488]"></textarea>
+            <p *ngIf="analyzeJobForm.get('description')?.touched && analyzeJobForm.get('description')?.invalid" class="mt-1 text-xs text-red-600">Job description is required.</p>
+          </div>
+
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Requirements</label>
+            <textarea formControlName="requirements" rows="4" placeholder="Paste required skills, qualifications and experience..."
+              class="w-full resize-y rounded-md border border-slate-300 px-4 py-3 text-sm leading-6 outline-none focus:border-[#738488]"></textarea>
+          </div>
+
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Benefits</label>
+            <textarea formControlName="benefits" rows="3" placeholder="Enter benefits offered, if mentioned..."
+              class="w-full resize-y rounded-md border border-slate-300 px-4 py-3 text-sm leading-6 outline-none focus:border-[#738488]"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <div class="mb-5 border-b border-slate-100 pb-5">
+          <h2 class="text-lg font-semibold text-[#243A4B]">Recruitment Fee Verification</h2>
+          <p class="mt-1 text-sm text-slate-500">A request for payment from a job applicant is an important warning sign.</p>
+        </div>
+
+        <label class="mb-3 block text-sm font-semibold text-slate-700">Is the employer or recruiter asking the applicant to pay a fee?</label>
+        <div class="flex flex-wrap gap-6">
+          <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+            <input type="radio" [value]="true" formControlName="employer_requests_fee" class="h-4 w-4 accent-[#243A4B]">
+            Yes
+          </label>
+          <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+            <input type="radio" [value]="false" formControlName="employer_requests_fee" class="h-4 w-4 accent-[#243A4B]">
+            No
+          </label>
+        </div>
+
+        <div *ngIf="analyzeJobForm.get('employer_requests_fee')?.value === true" class="mt-5 max-w-md">
+          <label class="mb-2 block text-sm font-semibold text-slate-700">Requested Fee Amount (INR) *</label>
+          <input formControlName="fee_amount_inr" type="number" min="1" placeholder="e.g. 2500"
+            class="w-full rounded-md border border-slate-300 px-4 py-3 text-sm outline-none focus:border-[#738488]">
+          <p class="mt-1 text-xs text-slate-500">Enter the amount requested from the applicant.</p>
+        </div>
+      </section>
+
+      <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <h2 class="mb-5 text-lg font-semibold text-[#243A4B]">Additional Job Details</h2>
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Telecommuting</label>
+            <select formControlName="telecommuting" class="w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-sm">
+              <option value="">Not provided</option><option value="1">Yes</option><option value="0">No</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Company Logo Available</label>
+            <select formControlName="has_company_logo" class="w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-sm">
+              <option value="">Not provided</option><option value="1">Yes</option><option value="0">No</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-700">Application Questions</label>
+            <select formControlName="has_questions" class="w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-sm">
+              <option value="">Not provided</option><option value="1">Yes</option><option value="0">No</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <p *ngIf="errorMessage" class="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-700">{{errorMessage}}</p>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:justify-end">
+        <button type="button" (click)="clearForm()" class="rounded-md border border-slate-300 px-6 py-3 text-sm font-medium text-slate-600 hover:bg-slate-50">Clear Form</button>
+        <button type="submit" [disabled]="isLoading" class="rounded-md bg-[#243A4B] px-7 py-3 text-sm font-medium text-white transition hover:bg-[#344C5A] disabled:cursor-not-allowed disabled:opacity-60">
+          {{isLoading ? 'Analyzing...' : 'Analyze Job Posting'}}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

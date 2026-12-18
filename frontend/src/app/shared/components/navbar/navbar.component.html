@@ -1,0 +1,23 @@
+<button type="button" aria-label="Toggle sidebar" [attr.aria-expanded]="isSidebarOpen" (click)="toggleSidebar()" class="fixed left-4 top-4 z-[60] flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 bg-white text-[#243A4B] md:hidden">
+  <span class="flex flex-col gap-1"><span class="h-0.5 w-4 rounded bg-current"></span><span class="h-0.5 w-4 rounded bg-current"></span><span class="h-0.5 w-4 rounded bg-current"></span></span>
+</button>
+@if (isSidebarOpen) {
+  <button type="button" aria-label="Close sidebar" (click)="closeSidebar()" class="fixed inset-0 z-40 bg-black/40 md:hidden"></button>
+}
+<aside [ngClass]="isSidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="sidebar fixed left-0 top-0 z-50 flex h-screen w-[260px] flex-col bg-[#243A4B] px-5 py-7 text-white transition-transform duration-300 ease-in-out md:translate-x-0">
+  <div class="brand border-b border-white/10 px-2 pb-8">
+    <h2 class="text-[23px]">RECRUITGUARD</h2>
+    <p class="mt-1.5 text-[11px] tracking-wide text-slate-300">Job recruitment safety platform</p>
+  </div>
+  <nav class="mt-8 flex flex-1 flex-col gap-1.5">
+    <p class="mb-2 px-3 text-[10px] font-bold tracking-[1.5px] text-slate-400">WORKSPACE</p>
+    <a routerLink="/dashboard" (click)="closeSidebar()" routerLinkActive="bg-[#738488] text-white font-semibold" class="rounded-md px-3 py-3 text-[13px] text-slate-300 hover:bg-white/10">Overview</a>
+    <a routerLink="/analyze" (click)="closeSidebar()" routerLinkActive="bg-[#738488] text-white font-semibold" class="rounded-md px-3 py-3 text-[13px] text-slate-300 hover:bg-white/10">Job Analysis</a>
+    <a routerLink="/history" (click)="closeSidebar()" routerLinkActive="bg-[#738488] text-white font-semibold" class="rounded-md px-3 py-3 text-[13px] text-slate-300 hover:bg-white/10">History</a>
+    <p class="mb-2 mt-7 px-3 text-[10px] font-bold tracking-[1.5px] text-slate-400">ACCOUNT</p>
+    <button (click)="logout()" class="rounded-md border border-white/20 px-3 py-3 text-left text-[13px] text-slate-200 hover:bg-white/10">Logout</button>
+  </nav>
+  <div class="border-t border-white/10 pt-5">
+    <div class="px-1"><h4 class="text-[13px] font-semibold">{{userName}}</h4><p class="mt-1 text-[11px] text-slate-400">Signed in</p></div>
+  </div>
+</aside>

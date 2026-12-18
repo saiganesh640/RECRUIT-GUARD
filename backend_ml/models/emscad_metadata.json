@@ -1,0 +1,42 @@
+{
+  "task": "emscad",
+  "labels": [
+    "0",
+    "1"
+  ],
+  "metrics": {
+    "task": "EMSCAD Job Fraud",
+    "selected_model": "LinearSVC_C_2",
+    "test_accuracy": 0.9857142857142858,
+    "test_macro_f1": 0.9126261527337998,
+    "baseline_validation_macro_f1": 0.4884702825592725,
+    "classification_report": {
+      "0": {
+        "precision": 0.9900760833608998,
+        "recall": 0.9950132978723404,
+        "f1-score": 0.9925385508207594,
+        "support": 3008.0
+      },
+      "1": {
+        "precision": 0.8818897637795275,
+        "recall": 0.7887323943661971,
+        "f1-score": 0.8327137546468402,
+        "support": 142.0
+      },
+      "accuracy": 0.9857142857142858,
+      "macro avg": {
+        "precision": 0.9359829235702137,
+        "recall": 0.8918728461192688,
+        "f1-score": 0.9126261527337998,
+        "support": 3150.0
+      },
+      "weighted avg": {
+        "precision": 0.9851991127638983,
+        "recall": 0.9857142857142858,
+        "f1-score": 0.9853337504853001,
+        "support": 3150.0
+      }
+    }
+  },
+  "extra": {}
+}

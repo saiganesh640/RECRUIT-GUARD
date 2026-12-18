@@ -1,0 +1,60 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node and Angular
+node_modules/
+dist/
+.angular/
+out-tsc/
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+temp/
+tmp/
+
+# System files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Database local files
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+
+# PostgreSQL local data
+postgres_data/
+pgdata/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ML cache and training files
+wandb/
+mlruns/
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# Security files
+*.pem
+*.key
+*.p12
+*.pfx
